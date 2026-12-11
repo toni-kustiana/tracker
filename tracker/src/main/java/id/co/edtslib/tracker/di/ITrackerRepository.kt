@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface ITrackerRepository {
     fun createSession(): Flow<String?>
-    fun setUserId(userId: Long): Flow<Long>
     fun setLatLng(lat: Double?, lng: Double?): Flow<Boolean>
 
     fun setInstallReferer(installReferer: InstallReferer): Flow<Boolean>

@@ -14,12 +14,6 @@ open class TrackerViewModel(
 ) : ViewModel() {
     fun createSession() = trackerUseCase.createSession().asLiveData()
 
-    fun setUserId(userId: Long) {
-        viewModelScope.launch(Dispatchers.IO) {
-            trackerUseCase.setUserId(userId).collect()
-        }
-    }
-
     fun setLatLng(lat: Double?, lng: Double?) {
         viewModelScope.launch(Dispatchers.IO) {
             trackerUseCase.setLatLng(lat, lng).collect()

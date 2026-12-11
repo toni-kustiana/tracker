@@ -33,11 +33,6 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
     }
 
     fun getSessionId() = getCached()?.sessionId
-    fun getUserId(): Long {
-        val configuration = getCached()
-        return if (configuration?.userId == null) 0L else configuration.userId
-    }
-
     fun getLatitude(): Double? {
         val configuration = getCached()
         return configuration?.latitude
@@ -57,8 +52,7 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
         var configuration = getCached()
         if (configuration == null) {
             configuration = Configuration(
-                sessionId = "",
-                userId = 0
+                sessionId = ""
             )
         }
         configuration.previousPageName?.let {
@@ -86,8 +80,7 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
         var configuration = getCached()
         if (configuration == null) {
             configuration = Configuration(
-                sessionId = "",
-                userId = 0
+                sessionId = ""
             )
         }
         configuration.priorPageName = pageName
@@ -103,8 +96,7 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
         var configuration = getCached()
         if (configuration == null) {
             configuration = Configuration(
-                sessionId = "",
-                userId = 0
+                sessionId = ""
             )
         }
         configuration.prevPageUrlPath = pageUrlPath
@@ -120,8 +112,7 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
         var configuration = getCached()
         if (configuration == null) {
             configuration = Configuration(
-                sessionId = "",
-                userId = 0,
+                sessionId = ""
             )
         }
         configuration.service = service
@@ -132,8 +123,7 @@ class ConfigurationLocalSource(sharedPreferences: SharedPreferences, app: Applic
         var configuration = getCached()
         if (configuration == null) {
             configuration = Configuration(
-                sessionId = "",
-                userId = 0
+                sessionId = ""
             )
             configuration.eventId = 0
         }

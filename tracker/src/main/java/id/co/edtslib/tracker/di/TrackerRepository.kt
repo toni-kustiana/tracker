@@ -26,11 +26,18 @@ class TrackerRepository(
 
         return TrackerResponse(Gson().toJson(trackerData), results.firstSuccessBody())
     }
+
+    /** The user block of an event; its id comes from the host app via [Tracker.userIdCallback]. */
+    private fun createUser() = TrackerUser.create(
+        configurationLocalSource.getSessionId(),
+        Tracker.resolveUserId()
+    )
+
     override fun createSession() = flow {
         val sessionId = UUID.randomUUID().toString()
         var configuration = configurationLocalSource.getCached()
         if (configuration == null) {
-            configuration = Configuration(sessionId, 0L, null)
+            configuration = Configuration(sessionId, null)
         }
         else {
             configuration.sessionId = sessionId
@@ -43,27 +50,11 @@ class TrackerRepository(
         emit(sessionId)
     }
 
-    override fun setUserId(userId: Long) = flow {
-        var configuration = configurationLocalSource.getCached()
-        if (configuration == null) {
-            configuration = Configuration(
-                sessionId = "",
-                userId = userId,
-                installReferer = null)
-        }
-
-        configuration.userId = userId
-        configurationLocalSource.save(configuration)
-
-        emit(userId)
-    }
-
     override fun setLatLng(lat: Double?, lng: Double?) = flow {
         var configuration = configurationLocalSource.getCached()
         if (configuration == null) {
             configuration = Configuration(
                 sessionId = "",
-                userId = 0L,
                 installReferer = null,
                 latitude = lat,
                 longitude = lng)
@@ -81,7 +72,6 @@ class TrackerRepository(
         if (configuration == null) {
             configuration = Configuration(
                 sessionId = "",
-                userId = 0L,
                 installReferer = installReferer)
         }
         configuration.installReferer = installReferer
@@ -112,8 +102,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -125,8 +114,7 @@ class TrackerRepository(
     }
 
     override fun getData(): TrackerData {
-        val user = TrackerUser.create(configurationLocalSource.getSessionId(),
-            configurationLocalSource.getUserId())
+        val user = createUser()
         val application = localSource.apps
         val marketing = configurationLocalSource.getCached()?.installReferer
         val network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
@@ -161,8 +149,7 @@ class TrackerRepository(
         )
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -184,8 +171,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -205,8 +191,7 @@ class TrackerRepository(
             service = prevService ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -223,8 +208,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
             application = localSource.apps,
@@ -240,8 +224,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -268,8 +251,7 @@ class TrackerRepository(
         )
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -305,8 +287,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -330,8 +311,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),
@@ -351,8 +331,7 @@ class TrackerRepository(
             service = configurationLocalSource.getService() ?: "")
         val trackerData = TrackerData(
             core = trackerCore,
-            user = TrackerUser.create(configurationLocalSource.getSessionId(),
-                configurationLocalSource.getUserId()),
+            user = createUser(),
             application = localSource.apps,
             network = TrackerNetwork.create(configurationLocalSource.getLatitude(),
                 configurationLocalSource.getLongitude()),

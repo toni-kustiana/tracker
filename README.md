@@ -114,11 +114,26 @@ The flag is read per request, so you can turn it on and off at any time after `i
 Keep it off in production builds: logcat can be read by other apps on a rooted device,
 and the log includes your token and signature.
 
+- To tell the tracker who the user is, set `userIdCallback`. It is asked for the id each
+  time an event is built, so every event carries whoever is signed in at that moment —
+  no need to call anything on login or logout.
+
+```kotlin
+Tracker.userIdCallback = TrackerUserIdCallback {
+    session.currentUser?.id   // null when signed out; sent as 0
+}
+```
+
+The tracker does not store the user id — your app is the only place that keeps it.
+`setUserId` has been removed; set `userIdCallback` instead. Without a callback, events
+carry user id 0. The callback runs on a background thread, so keep it fast and off the
+UI; if it throws, the event carries 0.
+
 - Here is all static tracker method, call as Tracker.<mehtod_name>
 
 ```kotlin
 
-fun setUserId(userId: Long)
+var userIdCallback: TrackerUserIdCallback?
 
 fun trackPage(screenName: String)
 

@@ -15,6 +15,7 @@ import id.co.edtslib.tracker.data.TrackerData
 import id.co.edtslib.tracker.data.TrackerDestination
 import id.co.edtslib.tracker.data.TrackerFilterDetail
 import id.co.edtslib.tracker.di.TrackerHeaderCallback
+import id.co.edtslib.tracker.di.TrackerUserIdCallback
 import id.co.edtslib.tracker.di.TrackerViewModel
 import id.co.edtslib.tracker.di.interactorModule
 import id.co.edtslib.tracker.di.mainAppModule
@@ -84,6 +85,25 @@ class Tracker private constructor() : KoinComponent {
          * See [TrackerHeaderCallback].
          */
         var headerCallback: TrackerHeaderCallback? = null
+
+        /**
+         * The only source of the user id sent with every event: the tracker does not store
+         * it, it asks the host app each time an event is built. See [TrackerUserIdCallback].
+         */
+        var userIdCallback: TrackerUserIdCallback? = null
+
+        /**
+         * The user id for the event being built: what [userIdCallback] returns, or 0 when
+         * no callback is set, it returns null, or it throws.
+         */
+        internal fun resolveUserId(): Long {
+            return try {
+                userIdCallback?.getUserId() ?: 0L
+            } catch (_: Exception) {
+                0L
+            }
+        }
+
         var debugging = false
         var resend = true
         var appVersion = "1.0.0"
@@ -216,14 +236,6 @@ class Tracker private constructor() : KoinComponent {
 
                 tracker?.trackerViewModel?.setInstallReferer(InstallReferer(utm_raw))
             }
-        }
-
-        fun setUserId(userId: Long) {
-            if (tracker == null) {
-                tracker = Tracker()
-            }
-
-            tracker?.trackerViewModel?.setUserId(userId)
         }
 
         fun setLatLng(lat: Double, lng: Double) {

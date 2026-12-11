@@ -2,8 +2,8 @@ package id.co.edtslib.tracker.example
 
 import android.app.Application
 import id.co.edtslib.tracker.Tracker
-import id.co.edtslib.tracker.data.TrackerDestination
 import id.co.edtslib.tracker.di.TrackerHeaderCallback
+import id.co.edtslib.tracker.di.TrackerUserIdCallback
 
 class App: Application() {
     override fun onCreate() {
@@ -17,9 +17,10 @@ class App: Application() {
             "AIzaSyCOi2whcq-BY-93oJKmuj5cGLMm9PXyciQ"
         )
         Tracker.addHeader("key", "value")
-        Tracker.headerCallback = TrackerHeaderCallback { destination, request, headers ->
+        Tracker.headerCallback = TrackerHeaderCallback { _, _, headers ->
             headers["x-signature"] = "test"
         }
+        Tracker.userIdCallback = TrackerUserIdCallback { 12345L }
 
     }
 }
